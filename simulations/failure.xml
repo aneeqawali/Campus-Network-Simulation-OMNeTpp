@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scenario>
+    <!-- At t=60s bring down the SE to Core backbone link -->
+    <at t="60">
+        <disconnect src-module="seRouter" src-gate="pppg$o[0]"
+                    dest-module="coreRouter" dest-gate="pppg$i[0]"/>
+        <disconnect src-module="coreRouter" src-gate="pppg$o[0]"
+                    dest-module="seRouter" dest-gate="pppg$i[0]"/>
+    </at>
+
+    <!-- At t=120s bring the link back up -->
+    <at t="120">
+        <connect src-module="seRouter" src-gate="pppg$o[0]"
+                 dest-module="coreRouter" dest-gate="pppg$i[0]"
+                 channel-type="campusNetwork.BackboneLink"/>
+        <connect src-module="coreRouter" src-gate="pppg$o[0]"
+                 dest-module="seRouter" dest-gate="pppg$i[0]"
+                 channel-type="campusNetwork.BackboneLink"/>
+    </at>
+</scenario>

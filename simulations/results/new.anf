@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<analysis version="2">
+    <inputs>
+        <input pattern="Static-0.sca"/>
+        <input pattern="Static-0.vec"/>
+        <input pattern="StaticBursty-0.sca"/>
+        <input pattern="StaticBursty-0.vec"/>
+    </inputs>
+    <charts/>
+</analysis>

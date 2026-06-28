@@ -1,0 +1,21 @@
+# Build output
+out/
+
+# Executables
+*.exe
+
+# Object files
+*.o
+*.d
+
+# Temporary Makefiles
+Makefile.*
+
+# Eclipse
+.settings/
+
+# OMNeT++
+*.elog
+*.vec
+*.vci
+*.sca

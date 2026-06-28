@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<!--
+    ospf_config.xml  -  OSPF Area 0 (backbone) configuration
+    Single-area deployment: all routers and interfaces in Area 0.0.0.0.
+    Uses INET 4.5 OSPFv2 XML schema (Router name=, PointToPointInterface
+    with flat attributes, areaID on each interface).
+
+    Interface costs:
+      Backbone links (dept router ppp0 -> coreRouter): cost 10
+      Access links  (dept router ppp1-3 -> hosts):     cost 100
+      Server links  (coreRouter ppp4-5 -> servers):    cost 1
+-->
+<OSPFASConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="OSPF.xsd">
+
+    <!-- Core Router: ppp0=seRouter, ppp1=eeRouter, ppp2=bbaRouter,
+                      ppp3=adminRouter, ppp4=dnsServer, ppp5=appServer -->
+    <Router name="coreRouter" RFC1583Compatible="true">
+        <PointToPointInterface ifName="ppp0" areaID="0.0.0.0" interfaceOutputCost="10"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp1" areaID="0.0.0.0" interfaceOutputCost="10"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp2" areaID="0.0.0.0" interfaceOutputCost="10"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp3" areaID="0.0.0.0" interfaceOutputCost="10"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp4" areaID="0.0.0.0" interfaceOutputCost="1"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp5" areaID="0.0.0.0" interfaceOutputCost="1"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+    </Router>
+
+    <!-- SE Department Router: ppp0=coreRouter, ppp1-3=seHost1-3 -->
+    <Router name="seRouter" RFC1583Compatible="true">
+        <PointToPointInterface ifName="ppp0" areaID="0.0.0.0" interfaceOutputCost="10"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp1" areaID="0.0.0.0" interfaceOutputCost="100"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp2" areaID="0.0.0.0" interfaceOutputCost="100"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp3" areaID="0.0.0.0" interfaceOutputCost="100"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+    </Router>
+
+    <!-- EE Department Router: ppp0=coreRouter, ppp1-3=eeHost1-3 -->
+    <Router name="eeRouter" RFC1583Compatible="true">
+        <PointToPointInterface ifName="ppp0" areaID="0.0.0.0" interfaceOutputCost="10"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp1" areaID="0.0.0.0" interfaceOutputCost="100"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp2" areaID="0.0.0.0" interfaceOutputCost="100"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp3" areaID="0.0.0.0" interfaceOutputCost="100"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+    </Router>
+
+    <!-- BBA Department Router: ppp0=coreRouter, ppp1-3=bbaHost1-3 -->
+    <Router name="bbaRouter" RFC1583Compatible="true">
+        <PointToPointInterface ifName="ppp0" areaID="0.0.0.0" interfaceOutputCost="10"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp1" areaID="0.0.0.0" interfaceOutputCost="100"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp2" areaID="0.0.0.0" interfaceOutputCost="100"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp3" areaID="0.0.0.0" interfaceOutputCost="100"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+    </Router>
+
+    <!-- Admin Department Router: ppp0=coreRouter, ppp1-3=adminHost1-3 -->
+    <Router name="adminRouter" RFC1583Compatible="true">
+        <PointToPointInterface ifName="ppp0" areaID="0.0.0.0" interfaceOutputCost="10"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp1" areaID="0.0.0.0" interfaceOutputCost="100"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp2" areaID="0.0.0.0" interfaceOutputCost="100"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+        <PointToPointInterface ifName="ppp3" areaID="0.0.0.0" interfaceOutputCost="100"
+            retransmissionInterval="5" interfaceTransmissionDelay="1"
+            helloInterval="2" routerDeadInterval="8" />
+    </Router>
+
+</OSPFASConfig>

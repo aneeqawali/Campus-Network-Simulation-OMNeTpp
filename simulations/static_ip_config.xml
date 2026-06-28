@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    static_ip_config.xml  –  Fixed IP assignments for CampusNetworkStatic
+
+    Pins appServer and dnsServer to known IPs so the StaticRouter
+    forwarding tables in omnetpp.ini can reference them by address.
+    All other IPs (router interfaces, hosts) are auto-assigned.
+
+    appServer = 10.0.1.6
+    dnsServer = 10.0.1.2
+-->
+<config>
+    <interface hosts="appServer" address="10.0.1.6" netmask="255.255.255.252"/>
+    <interface hosts="dnsServer" address="10.0.1.2" netmask="255.255.255.252"/>
+</config>
